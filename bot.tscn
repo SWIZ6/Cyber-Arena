@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bhp2e31h232eq"]
+
+[ext_resource type="Script" uid="uid://dd145i8a6i7pa" path="res://player.gd" id="1_n8o8f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5u10k"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5u10k"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_onrkg"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:velocity")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:is_grounded")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
+[node name="Bot" type="CharacterBody3D" unique_id=158145628]
+script = ExtResource("1_n8o8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=250600601]
+shape = SubResource("CapsuleShape3D_5u10k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=757033026]
+mesh = SubResource("CapsuleMesh_5u10k")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1204115289]
+replication_config = SubResource("SceneReplicationConfig_onrkg")
+
+[node name="Head" type="Node3D" parent="." unique_id=828910040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=754555023]
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1103764929]
+target_position = Vector3(0, 0, -100)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1976584395]
+
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=102660585]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 1, 0, 1)
+
+[node name="FPSLabel" type="Label" parent="HUD" unique_id=2052974321]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 114.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "FPS: 000"
