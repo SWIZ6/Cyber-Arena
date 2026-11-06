@@ -262,6 +262,9 @@ func _setup_soldier_model() -> void:
 		var visor_mat = StandardMaterial3D.new()
 		visor_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		visor_mat.albedo_color = Color.from_hsv(fmod(name.to_int() * 0.27, 1.0), 0.85, 1.0)
+		visor_mat.emission_enabled = true
+		visor_mat.emission = visor_mat.albedo_color
+		visor_mat.emission_energy_multiplier = 1.3
 		visor_mesh.material_override = visor_mat
 
 func _create_gun_viewmodel() -> void:
@@ -841,6 +844,9 @@ func spawn_laser_beam(start: Vector3, end: Vector3) -> void:
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = Color("#00f0ff") # Glowing Xonotic Vortex Cyan!
+	mat.emission_enabled = true
+	mat.emission = Color("#00f0ff")
+	mat.emission_energy_multiplier = 1.4
 	beam.material = mat
 
 	var world_root: Node = get_parent() if get_parent() else self
@@ -855,6 +861,9 @@ func spawn_laser_beam(start: Vector3, end: Vector3) -> void:
 	var smat: StandardMaterial3D = StandardMaterial3D.new()
 	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	smat.albedo_color = Color("#ffffff")
+	smat.emission_enabled = true
+	smat.emission = Color("#ffffff")
+	smat.emission_energy_multiplier = 1.5
 	spark.material = smat
 	world_root.add_child(spark)
 	spark.global_position = end

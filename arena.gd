@@ -313,14 +313,22 @@ func _build_cyber_arena() -> void:
 
 	var mat_dark = StandardMaterial3D.new()
 	mat_dark.albedo_color = Color(0.12, 0.14, 0.18)
+	mat_dark.metallic = 0.36
+	mat_dark.roughness = 0.42
 
 	var mat_neon_cyan = StandardMaterial3D.new()
 	mat_neon_cyan.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat_neon_cyan.albedo_color = Color(0.0, 0.85, 1.0)
+	mat_neon_cyan.emission_enabled = true
+	mat_neon_cyan.emission = Color(0.0, 0.85, 1.0)
+	mat_neon_cyan.emission_energy_multiplier = 1.35
 
 	var mat_neon_orange = StandardMaterial3D.new()
 	mat_neon_orange.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat_neon_orange.albedo_color = Color(1.0, 0.35, 0.0)
+	mat_neon_orange.emission_enabled = true
+	mat_neon_orange.emission = Color(1.0, 0.35, 0.0)
+	mat_neon_orange.emission_energy_multiplier = 1.35
 
 	var main_floor = CSGCylinder3D.new()
 	main_floor.radius = 28.0
@@ -452,6 +460,9 @@ func _create_medkit(pos: Vector3, medkit_id: int) -> void:
 	var cross_mat: StandardMaterial3D = StandardMaterial3D.new()
 	cross_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	cross_mat.albedo_color = Color("#00ff66")
+	cross_mat.emission_enabled = true
+	cross_mat.emission = Color("#00ff66")
+	cross_mat.emission_energy_multiplier = 1.3
 
 	var cross_h: CSGBox3D = CSGBox3D.new()
 	cross_h.size = Vector3(0.36, 0.12, 0.40)
@@ -473,6 +484,9 @@ func _create_medkit(pos: Vector3, medkit_id: int) -> void:
 	var aura_mat: StandardMaterial3D = StandardMaterial3D.new()
 	aura_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	aura_mat.albedo_color = Color("#00ff88")
+	aura_mat.emission_enabled = true
+	aura_mat.emission = Color("#00ff88")
+	aura_mat.emission_energy_multiplier = 1.3
 	aura_ring.material = aura_mat
 	visuals.add_child(aura_ring)
 
